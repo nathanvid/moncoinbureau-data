@@ -1,0 +1,37 @@
+name: moncoinbureau
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-mcb}
+      POSTGRES_USER: ${POSTGRES_USER:-mcb}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mcb}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  metabase:
+    image: metabase/metabase:v0.56.10
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_DBNAME: metabase
+      MB_DB_PORT: 5432
+      MB_DB_USER: ${POSTGRES_USER:-mcb}
+      MB_DB_PASS: ${POSTGRES_PASSWORD:-mcb}
+      MB_DB_HOST: postgres
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

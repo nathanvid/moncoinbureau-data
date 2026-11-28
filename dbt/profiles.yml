@@ -1,0 +1,12 @@
+mcb:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5433') | int }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'mcb') }}"
+      user: "{{ env_var('POSTGRES_USER', 'mcb') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'mcb') }}"
+      schema: core
+      threads: 4
