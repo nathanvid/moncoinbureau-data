@@ -50,7 +50,8 @@ docker/               Services locaux
   postgres/           Configuration du serveur Postgres
     init/             Initialisation de Postgres
 src/                  Sources Python
-  mcb_data/           Configuration, connexion et lancement des étapes
+  mcb_data/           Configuration, accès à l'API et un module par étape
+    schemas/          Tes scripts SQL de création de raw et core
 tests/                Tests Python
 notebooks/            Exploration interactive
 dbt/                  Projet dbt et profil de connexion
@@ -61,7 +62,9 @@ dbt/                  Projet dbt et profil de connexion
 plan-b/               Consignes de repli
 ```
 
-Le dossier `src/mcb_data/` recevra un module par étape, dans cet ordre, `collecte`, `validation`, `nettoyage`, `chargement`, `reconciliation`. Quand tu auras écrit la collecte, lance-la avec `make run ETAPE=collecte`.
+Le dossier `src/mcb_data/` contient un module par étape, dans cet ordre : `collecte`, `validation`, `nettoyage`, `chargement`, `reconciliation`. Chaque fonction y est déclarée et documentée, mais son corps reste à écrire : elle lève `NotImplementedError`. Tu peux renommer, ajouter ou retirer des fonctions si tu justifies ce choix dans ton journal. Le module `api.py` fournit `boutique()`, qui ouvre un client configuré depuis `.env`. Écris toi-même `API.get` et `API.lister`.
+
+Lance une étape avec `make run ETAPE=collecte`, ou toutes avec `make run`. Dans `tests/test_contrats.py`, un test dont la fonction n'est pas encore écrite apparaît comme ignoré (« fonction à écrire »). Il doit passer une fois la fonction écrite. Ajoute tes propres tests à côté.
 
 ## Les couches
 

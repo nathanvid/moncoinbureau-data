@@ -22,7 +22,15 @@ def main(argv: list[str] | None = None) -> None:
                 file=sys.stderr,
             )
             sys.exit(2)
-        module.main()
+        try:
+            module.main()
+        except NotImplementedError:
+            print(
+                f"Étape « {etape} » pas encore écrite : "
+                f"complète les fonctions de src/mcb_data/{etape}.py.",
+                file=sys.stderr,
+            )
+            sys.exit(2)
 
 
 if __name__ == "__main__":

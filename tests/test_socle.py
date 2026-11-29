@@ -51,6 +51,14 @@ def test_etape_absente(monkeypatch, capsys):
     )
 
 
+def test_etape_a_completer(monkeypatch, capsys):
+    monkeypatch.setattr(module_main, "ETAPES", ["collecte"])
+    with pytest.raises(SystemExit) as exc:
+        module_main.main(["collecte"])
+    assert exc.value.code == 2
+    assert "complète les fonctions de src/mcb_data/collecte.py" in capsys.readouterr().err
+
+
 @pytest.mark.db
 def test_connexion_postgres():
     with moteur().connect() as connexion:

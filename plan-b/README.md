@@ -18,6 +18,6 @@ La dernière commande affiche ta clé locale en lecture seule. Reporte les valeu
 | `WC_CONSUMER_KEY` | Colonne `consumer_key` |
 | `WC_CONSUMER_SECRET` | Colonne `consumer_secret` |
 
-L’API répond à l’adresse `https://localhost:8443/wp-json/wc/v3/`. Pour cette adresse locale uniquement, utilise `httpx.Client(verify=False)` car le certificat est auto-signé. Garde ta clé dans ton fichier `.env`.
+L’API répond à l’adresse `https://localhost:8443/wp-json/wc/v3/`. Pour cette adresse locale uniquement, mets `WC_VERIFY_TLS=false` dans `.env` car le certificat est auto-signé. Garde ta clé dans ton fichier `.env`.
 
 Pour arrêter la boutique depuis `plan-b/`, lance `docker compose down`. Pour reprendre avec la même base et la même clé, lance `docker compose up -d`.
