@@ -6,10 +6,6 @@ MonCoinBureau vend des souris et des accessoires ergonomiques sur un site WordPr
 
 Extrais les données de WooCommerce par son API et construis une base Postgres de référence. Modélise les marts avec dbt pour afficher dans Metabase le chiffre d’affaires net mensuel, le panier moyen et le taux de réachat. Dans ton rapport, **prouve que la migration est juste** en comparant tes résultats à la source.
 
-## Ce que tu reçois
-
-Le premier jour, le formateur te donne l’URL de la boutique et une clé d’API personnelle en lecture seule. Les données sont fictives. Tu n’as pas d’accès administrateur. Ta clé peut changer pendant le cours.
-
 ## Prérequis
 
 Installe Git, Docker Desktop et [uv](https://docs.astral.sh/uv/).
@@ -79,9 +75,9 @@ Metabase lit uniquement les tables de `marts`.
 
 ## Parcours
 
-- **J1 — Comprendre.** Explore l’API, modélise la cible, extrais les données vers `raw`, puis valide-les et nettoie-les.
-- **J2 — Charger.** Alimente `core` par un upsert idempotent et réconcilie les résultats avec la source. Lorsque le site évolue, adapte ta collecte pour la rendre incrémentale.
-- **J3 — Exploiter.** Construis les marts dbt, rédige le rapport de migration et présente les indicateurs dans Metabase. Termine par l’examen écrit.
+- **Comprendre** Explore l’API, modélise la cible, extrais les données vers `raw`, puis valide-les et nettoie-les.
+- **Charger** Alimente `core` par un upsert idempotent et réconcilie les résultats avec la source. Lorsque le site évolue, adapte ta collecte pour la rendre incrémentale.
+- **Exploiter** Construis les marts dbt, rédige le rapport de migration et présente les indicateurs dans Metabase. Termine par l’examen écrit.
 
 ## Règles
 
@@ -93,10 +89,6 @@ Metabase lit uniquement les tables de `marts`.
 ## Journal de décisions
 
 À chaque choix, consigne les options envisagées, ta justification et la conséquence dans ton [journal de décisions](JOURNAL_DECISIONS.md).
-
-## Livrable et évaluation
-
-Rends ce dépôt en fin de semaine. Il compte pour 25 % de ta note. L’examen écrit individuel comporte des questions ouvertes et compte pour 75 %. Il n’y a pas de soutenance.
 
 ## Plan B
 
